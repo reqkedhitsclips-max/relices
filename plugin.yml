@@ -1,0 +1,17 @@
+name: Relics
+version: '1.0'
+main: me.relics.Relics
+api-version: '1.21'
+commands:
+  relic:
+    usage: "/relic give <weapon> [player] | altar <weapon> | removealtar | reset <weapon>"
+    permission: relics.admin
+  trust:
+    usage: "/trust <player>"
+  untrust:
+    usage: "/untrust <player>"
+  trustlist:
+    usage: "/trustlist"
+permissions:
+  relics.admin:
+    default: op

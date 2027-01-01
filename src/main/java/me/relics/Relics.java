@@ -78,6 +78,18 @@ public class Relics extends JavaPlugin implements Listener {
         }
     }
 
+    /** Weapon summary, then one line for each ability. */
+    private static String[] describe(Relic r) {
+        return switch (r) {
+            case EMBERBRAND -> new String[]{"A blazing blade that sets enemies alight.", "Fire shoots 12 blocks: 3.5 hearts, burns 5s.", "Leap and crash: 5 hearts within 5 blocks, burns 4s.", "6s fire ring that burns nearby foes. Grants fire resistance."};
+            case RIMEREAPER -> new String[]{"A frozen scythe. Charged hits deal 5 hearts.", "20 block ice beam: 4 hearts, freezes and slows.", "Dash with speed, slowing enemies where you stood.", "8 block blast: 4 hearts and near-total freeze for 4s."};
+            case STORMPIERCER -> new String[]{"A spear that commands lightning.", "Strike a target up to 30 blocks away: 5 hearts.", "Dash forward, dealing 4 hearts to enemies you pass.", "6 strikes on enemies within 10 blocks, 2.5 hearts each."};
+            case BLOODTHIRST -> new String[]{"A hungry dagger that steals life.", "Pull yourself to a block or enemy within 30 blocks.", "8s speed and strength. Your hits heal you.", "3.5 hearts and wither within 7 blocks. Heals you per enemy."};
+            case VOIDCLEAVER -> new String[]{"An axe that bends space.", "Teleport up to 10 blocks the way you face.", "8s invisibility and speed. Armour still shows.", "Black hole pulls foes in, then blasts them for 6 hearts."};
+            case EARTHSPLITTER -> new String[]{"A mace with the weight of a mountain.", "3.5 hearts within 5 blocks and launches enemies.", "8s heavy damage resistance and 4 extra hearts.", "5s quake within 9 blocks: damage, slowness, nausea."};
+        };
+    }
+
     private NamespacedKey key;
     private final Map<String, Long> cooldowns = new HashMap<>();
     private final Set<UUID> noFall = new HashSet<>();
@@ -100,9 +112,13 @@ public class Relics extends JavaPlugin implements Listener {
         meta.displayName(text(r.title, r.color).decorate(TextDecoration.BOLD));
         String[] keys = {"Right-click", "Sneak + Right-click", "Swap hands (F)"};
         List<Component> lore = new ArrayList<>();
+        String[] about = describe(r);
+        lore.add(text(about[0], NamedTextColor.WHITE));
         for (int i = 0; i < 3; i++) {
+            lore.add(Component.empty());
             lore.add(text(r.abilities[i] + " (" + r.cooldowns[i] + "s)", r.color));
-            lore.add(text("  " + keys[i], NamedTextColor.GRAY));
+            lore.add(text("  " + keys[i], NamedTextColor.DARK_GRAY));
+            lore.add(text("  " + about[i + 1], NamedTextColor.GRAY));
         }
         meta.lore(lore);
         meta.setUnbreakable(true);
